@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <div id="view-login" class="view-panel flex-1 flex flex-col">
+    <!-- Minimal Auth Header -->
+    <header class="bg-white/90 backdrop-blur border-b border-slate-200/80">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+        <a href="{{ url_for('main.index') }}"
+           class="flex items-center gap-2.5 group focus:outline-none">
+          <span
+              class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm shadow-indigo-600/20 group-hover:bg-indigo-700 transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"
+                 aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0111.186 0z"/>
+            </svg>
+          </span>
+          <span class="text-lg font-bold tracking-tight text-slate-900">
+            Mark<span class="text-indigo-600">Vault</span>
+          </span>
+        </a>
+        <button
+            type="button"
+            onclick="location.href='{{ url_for('auth.register') }}'"
+            class="text-sm font-semibold text-indigo-600 hover:text-indigo-700 transition cursor-pointer"
+        >
+          Need an account? Register &rarr;
+        </button>
+      </div>
+    </header>
+
+    <!-- Centered Login Card -->
+    <main class="flex-1 flex items-center justify-center px-4 sm:px-6 py-12">
+      <div class="w-full max-w-md space-y-6">
+        <div class="text-center space-y-1.5">
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">Welcome back</h1>
+          <p class="text-sm text-slate-600">Sign in to access your saved bookmarks and reading queue.</p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200/90 shadow-lg shadow-slate-200/50 p-6 sm:p-8 space-y-5">
+          <!-- Flash Error Alert Banner Example -->
+          <div
+              role="alert"
+              class="flex items-start gap-3 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700"
+          >
+            <svg class="mt-0.5 h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+                 aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"/>
+            </svg>
+            <p>Invalid username or password. Please try again.</p>
+          </div>
+
+          <!-- Login Form (Wire action="/login" method="POST" in Flask) -->
+          <form action="#" method="POST" onsubmit="event.preventDefault(); switchView('dashboard');" class="space-y-4">
+            <div>
+              <label for="login_identifier" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                Username or Email
+              </label>
+              <input
+                  type="text"
+                  id="login_identifier"
+                  name="identifier"
+                  required
+                  autocomplete="username"
+                  placeholder="alex_dev or alex@example.com"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50/50 text-slate-900 placeholder-slate-400 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-600 transition"
+              />
+            </div>
+
+            <div>
+              <label for="login_password" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                Password
+              </label>
+              <input
+                  type="password"
+                  id="login_password"
+                  name="password"
+                  required
+                  autocomplete="current-password"
+                  placeholder="••••••••"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50/50 text-slate-900 placeholder-slate-400 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-600 transition"
+              />
+            </div>
+
+            <button
+                type="submit"
+                class="w-full py-2.5 px-5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-semibold text-sm shadow-sm shadow-indigo-600/20 transition cursor-pointer"
+            >
+              Sign In
+            </button>
+          </form>
+
+          <p class="text-center text-xs text-slate-500 pt-1">
+            Don&rsquo;t have an account yet?
+            <button
+                type="button"
+                onclick="switchView('register')"
+                class="font-semibold text-indigo-600 hover:text-indigo-700 hover:underline cursor-pointer"
+            >
+              Create one here
+            </button>
+          </p>
+        </div>
+      </div>
+    </main>
+  </div>
+{% endblock %}

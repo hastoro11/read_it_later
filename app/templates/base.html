@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MarkVault — Personal Bookmark &amp; Read-It-Later Manager</title>
+  <!-- Load Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <!-- Load Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+      tailwind.config = {
+          theme: {
+              extend: {
+                  fontFamily: {
+                      sans: ['Inter', 'system-ui', 'sans-serif'],
+                  },
+              },
+          },
+      };
+  </script>
+</head>
+<body
+    class="min-h-screen bg-slate-50 text-slate-900 font-sans antialiased flex flex-col selection:bg-indigo-100 selection:text-indigo-700 pb-16">
+<!-- ===================================================================== -->
+<!-- Content   -->
+<!-- ===================================================================== -->
+{% block content %}
+
+{% endblock %}
+<footer class="border-t border-slate-200/80 bg-white mt-auto">
+  <div
+      class="max-w-5xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+    <p>&copy; 2026 MarkVault. Personal Read-It-Later Manager.</p>
+    <p>Clean semantic HTML &amp; Tailwind CSS templates.</p>
+  </div>
+</footer>
+
+<!-- ===================================================================== -->
+<!-- MINIMAL CLIENT-SIDE PREVIEW & FILTER INTERACTIVITY                    -->
+<!-- ===================================================================== -->
+<script>
+    let currentStatusFilter = 'all';
+    let currentTagFilter = '';
+
+    /**
+     * Switches between the 4 page mockups (Landing, Login, Register, Dashboard).
+     */
+    function switchView(viewName) {
+        document.querySelectorAll('.view-panel').forEach((panel) => {
+            panel.classList.add('hidden');
+        });
+
+        const activePanel = document.getElementById(`view-${viewName}`);
+        if (activePanel) {
+            activePanel.classList.remove('hidden');
+        }
+
+        document.querySelectorAll('.preview-tab').forEach((tab) => {
+            if (tab.dataset.target === viewName) {
+                tab.className = 'preview-tab px-2.5 py-1 rounded-lg font-semibold bg-indigo-600 text-white transition cursor-pointer';
+            } else {
+                tab.className = 'preview-tab px-2.5 py-1 rounded-lg font-medium text-slate-300 hover:text-white hover:bg-slate-800 transition cursor-pointer';
+            }
+        });
+
+        window.scrollTo({top: 0, behavior: 'smooth'});
+    }
+
+    /**
+     * Filters dashboard bookmark cards by status pill, tag pill, and search input.
+     */
+    function filterBookmarks() {
+        const query = (document.getElementById('bookmark-search')?.value || '').toLowerCase().trim();
+
+        document.querySelectorAll('.bookmark-card').forEach((card) => {
+            const status = card.dataset.status || '';
+            const tags = (card.dataset.tags || '').split(',');
+            const textContent = card.textContent.toLowerCase();
+
+            const matchesStatus = currentStatusFilter === 'all' || status === currentStatusFilter;
+            const matchesTag = !currentTagFilter || tags.includes(currentTagFilter);
+            const matchesQuery = !query || textContent.includes(query);
+
+            card.classList.toggle('hidden', !(matchesStatus && matchesTag && matchesQuery));
+        });
+    }
+
+    function filterByStatus(status, btnEl) {
+        currentStatusFilter = status;
+        document.querySelectorAll('.status-pill').forEach((pill) => {
+            pill.className = 'status-pill px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer';
+        });
+        btnEl.className = 'status-pill px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-indigo-600 text-white transition cursor-pointer';
+        filterBookmarks();
+    }
+
+    function filterByTag(tag) {
+        currentTagFilter = tag;
+        const bar = document.getElementById('active-tag-bar');
+        const label = document.getElementById('active-tag-label');
+        label.textContent = `#${tag}`;
+        bar.classList.remove('hidden');
+        bar.classList.add('flex');
+        filterBookmarks();
+    }
+
+    function clearTagFilter() {
+        currentTagFilter = '';
+        const bar = document.getElementById('active-tag-bar');
+        bar.classList.add('hidden');
+        bar.classList.remove('flex');
+        filterBookmarks();
+    }
+
+    /**
+     * Toggles Read / Unread visual badge state in the UI mockup.
+     */
+    function toggleReadState(buttonEl) {
+        const card = buttonEl.closest('.bookmark-card');
+        const badge = card.querySelector('.status-badge');
+        const isCurrentlyUnread = card.dataset.status === 'unread';
+
+        if (isCurrentlyUnread) {
+            card.dataset.status = 'read';
+            badge.className = 'status-badge inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/80';
+            badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Read';
+            buttonEl.className = 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 transition cursor-pointer whitespace-nowrap';
+            buttonEl.textContent = 'Mark Unread';
+        } else {
+            card.dataset.status = 'unread';
+            badge.className = 'status-badge inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-semibold bg-amber-50 text-amber-700 border border-amber-200/80';
+            badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>Unread';
+            buttonEl.className = 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200/80 transition cursor-pointer whitespace-nowrap';
+            buttonEl.textContent = 'Mark as Read';
+        }
+
+        filterBookmarks();
+    }
+</script>
+</body>
+</html>

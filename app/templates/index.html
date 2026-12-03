@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MarkVault — Personal Bookmark &amp; Read-It-Later Manager</title>
+  <!-- Load Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Load Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900 font-sans antialiased flex flex-col selection:bg-indigo-100 selection:text-indigo-700 pb-16">
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 1: LANDING PAGE (Extract to templates/landing.html)              -->
+  <!-- ===================================================================== -->
+  <div id="view-landing" class="view-panel flex-1 flex flex-col">
+    <!-- Guest Top Header -->
+    <header class="sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-slate-200/80">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+        <a href="#" onclick="switchView('landing'); return false;" class="flex items-center gap-2.5 group focus:outline-none">
+          <span class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm shadow-indigo-600/20 group-hover:bg-indigo-700 transition-colors">
+            <!-- Bookmark Icon -->
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0111.186 0z" />
+            </svg>
+          </span>
+          <span class="text-lg font-bold tracking-tight text-slate-900">
+            Mark<span class="text-indigo-600">Vault</span>
+          </span>
+        </a>
+
+        <nav aria-label="Guest Navigation" class="flex items-center gap-2 sm:gap-3">
+          <button
+            type="button"
+            onclick="switchView('login')"
+            class="px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition cursor-pointer"
+          >
+            Log In
+          </button>
+          <button
+            type="button"
+            onclick="switchView('register')"
+            class="px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm shadow-indigo-600/20 transition cursor-pointer"
+          >
+            Get Started
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-14 sm:py-20 flex flex-col justify-center">
+      <div class="text-center max-w-2xl mx-auto space-y-6">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-100">
+          Private &bull; Auto-Tagged &bull; Distraction-Free
+        </span>
+        <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-slate-900 leading-tight">
+          Save articles now.<br class="hidden sm:inline" />
+          <span class="text-indigo-600">Read them when it matters.</span>
+        </h1>
+        <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
+          Your personal read-it-later vault. Paste any link and MarkVault automatically fetches the title and summary, organizes your tags, and keeps your reading list private.
+        </p>
+
+        <!-- Primary & Secondary CTAs -->
+        <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+          <button
+            type="button"
+            onclick="switchView('register')"
+            class="w-full sm:w-auto px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm sm:text-base shadow-md shadow-indigo-600/20 flex items-center justify-center gap-2 transition cursor-pointer"
+          >
+            <span>Create Free Account</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            onclick="switchView('login')"
+            class="w-full sm:w-auto px-6 py-3 rounded-xl bg-white hover:bg-slate-100 text-slate-700 font-semibold text-sm sm:text-base border border-slate-200 transition cursor-pointer"
+          >
+            Log In to Vault
+          </button>
+        </div>
+      </div>
+
+      <!-- 3-Column Feature Highlights -->
+      <div class="mt-16 grid grid-cols-1 sm:grid-cols-3 gap-6">
+        <div class="bg-white rounded-2xl border border-slate-200/90 p-6 shadow-sm space-y-2.5">
+          <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+            </svg>
+          </div>
+          <h2 class="text-base font-bold text-slate-900">Auto-Scraped Metadata</h2>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Drop in a URL and we automatically extract the page title and meta description—with smart fallbacks if a site blocks bots.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200/90 p-6 shadow-sm space-y-2.5">
+          <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.568 3H5.25A2.25 2.25 0 003 5.25v4.318c0 .597.237 1.17.659 1.591l9.581 9.581c.699.699 1.78.872 2.607.33a18.095 18.095 0 005.223-5.223c.542-.827.369-1.908-.33-2.607L11.16 3.66A2.25 2.25 0 009.568 3z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 6h.008v.008H6V6z" />
+            </svg>
+          </div>
+          <h2 class="text-base font-bold text-slate-900">Tags &amp; Reading Queue</h2>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Organize links with comma-separated tags, filter between Unread and Read items, and search your entire archive instantly.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200/90 p-6 shadow-sm space-y-2.5">
+          <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+            </svg>
+          </div>
+          <h2 class="text-base font-bold text-slate-900">Isolated Per Account</h2>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Every bookmark is strictly scoped to your authenticated session—no public feeds, no clutter, just your personal library.
+          </p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 2: LOGIN PAGE (Extract to templates/login.html)                  -->
+  <!-- ===================================================================== -->
+  <div id="view-login" class="view-panel hidden flex-1 flex flex-col">
+    <!-- Minimal Auth Header -->
+    <header class="bg-white/90 backdrop-blur border-b border-slate-200/80">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+        <a href="#" onclick="switchView('landing'); return false;" class="flex items-center gap-2.5 group focus:outline-none">
+          <span class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm shadow-indigo-600/20 group-hover:bg-indigo-700 transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0111.186 0z" />
+            </svg>
+          </span>
+          <span class="text-lg font-bold tracking-tight text-slate-900">
+            Mark<span class="text-indigo-600">Vault</span>
+          </span>
+        </a>
+        <button
+          type="button"
+          onclick="switchView('register')"
+          class="text-sm font-semibold text-indigo-600 hover:text-indigo-700 transition cursor-pointer"
+        >
+          Need an account? Register &rarr;
+        </button>
+      </div>
+    </header>
+
+    <!-- Centered Login Card -->
+    <main class="flex-1 flex items-center justify-center px-4 sm:px-6 py-12">
+      <div class="w-full max-w-md space-y-6">
+        <div class="text-center space-y-1.5">
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">Welcome back</h1>
+          <p class="text-sm text-slate-600">Sign in to access your saved bookmarks and reading queue.</p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200/90 shadow-lg shadow-slate-200/50 p-6 sm:p-8 space-y-5">
+          <!-- Flash Error Alert Banner Example -->
+          <div
+            role="alert"
+            class="flex items-start gap-3 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700"
+          >
+            <svg class="mt-0.5 h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
+            </svg>
+            <p>Invalid username or password. Please try again.</p>
+          </div>
+
+          <!-- Login Form (Wire action="/login" method="POST" in Flask) -->
+          <form action="#" method="POST" onsubmit="event.preventDefault(); switchView('dashboard');" class="space-y-4">
+            <div>
+              <label for="login_identifier" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                Username or Email
+              </label>
+              <input
+                type="text"
+                id="login_identifier"
+                name="identifier"
+                required
+                autocomplete="username"
+                placeholder="alex_dev or alex@example.com"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50/50 text-slate-900 placeholder-slate-400 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-600 transition"
+              />
+            </div>
+
+            <div>
+              <label for="login_password" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                Password
+              </label>
+              <input
+                type="password"
+                id="login_password"
+                name="password"
+                required
+                autocomplete="current-password"
+                placeholder="••••••••"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50/50 text-slate-900 placeholder-slate-400 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-600 transition"
+              />
+            </div>
+
+            <button
+              type="submit"
+              class="w-full py-2.5 px-5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-semibold text-sm shadow-sm shadow-indigo-600/20 transition cursor-pointer"
+            >
+              Sign In
+            </button>
+          </form>
+
+          <p class="text-center text-xs text-slate-500 pt-1">
+            Don&rsquo;t have an account yet?
+            <button
+              type="button"
+              onclick="switchView('register')"
+              class="font-semibold text-indigo-600 hover:text-indigo-700 hover:underline cursor-pointer"
+            >
+              Create one here
+            </button>
+          </p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 3: REGISTER PAGE (Extract to templates/register.html)            -->
+  <!-- ===================================================================== -->
+  <div id="view-register" class="view-panel hidden flex-1 flex flex-col">
+    <!-- Minimal Auth Header -->
+    <header class="bg-white/90 backdrop-blur border-b border-slate-200/80">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+        <a href="#" onclick="switchView('landing'); return false;" class="flex items-center gap-2.5 group focus:outline-none">
+          <span class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm shadow-indigo-600/20 group-hover:bg-indigo-700 transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0111.186 0z" />
+            </svg>
+          </span>
+          <span class="text-lg font-bold tracking-tight text-slate-900">
+            Mark<span class="text-indigo-600">Vault</span>
+          </span>
+        </a>
+        <button
+          type="button"
+          onclick="switchView('login')"
+          class="text-sm font-semibold text-indigo-600 hover:text-indigo-700 transition cursor-pointer"
+        >
+          Already registered? Log In &rarr;
+        </button>
+      </div>
+    </header>
+
+    <!-- Centered Register Card -->
+    <main class="flex-1 flex items-center justify-center px-4 sm:px-6 py-12">
+      <div class="w-full max-w-md space-y-6">
+        <div class="text-center space-y-1.5">
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">Create your account</h1>
+          <p class="text-sm text-slate-600">Start building your personal, searchable bookmark library.</p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200/90 shadow-lg shadow-slate-200/50 p-6 sm:p-8 space-y-5">
+          <!-- Flash Error Alert Banner Example -->
+          <div
+            role="alert"
+            class="flex items-start gap-3 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700"
+          >
+            <svg class="mt-0.5 h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
+            </svg>
+            <p>Passwords must be at least 8 characters and match confirmation.</p>
+          </div>
+
+          <!-- Register Form (Wire action="/register" method="POST" in Flask) -->
+          <form action="#" method="POST" onsubmit="event.preventDefault(); switchView('dashboard');" class="space-y-4">
+            <div>
+              <label for="reg_username" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                Username <span class="text-rose-500">*</span>
+              </label>
+              <input
+                type="text"
+                id="reg_username"
+                name="username"
+                required
+                minlength="3"
+                maxlength="32"
+                autocomplete="username"
+                placeholder="alex_dev"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50/50 text-slate-900 placeholder-slate-400 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-600 transition"
+              />
+            </div>
+
+            <div>
+              <label for="reg_email" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                Email Address <span class="text-rose-500">*</span>
+              </label>
+              <input
+                type="email"
+                id="reg_email"
+                name="email"
+                required
+                autocomplete="email"
+                placeholder="alex@example.com"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50/50 text-slate-900 placeholder-slate-400 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-600 transition"
+              />
+            </div>
+
+            <div>
+              <label for="reg_password" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                Password <span class="text-rose-500">*</span>
+              </label>
+              <input
+                type="password"
+                id="reg_password"
+                name="password"
+                required
+                minlength="8"
+                autocomplete="new-password"
+                placeholder="At least 8 characters"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50/50 text-slate-900 placeholder-slate-400 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-600 transition"
+              />
+            </div>
+
+            <div>
+              <label for="reg_confirm_password" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                Confirm Password <span class="text-rose-500">*</span>
+              </label>
+              <input
+                type="password"
+                id="reg_confirm_password"
+                name="confirm_password"
+                required
+                minlength="8"
+                autocomplete="new-password"
+                placeholder="Re-enter your password"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50/50 text-slate-900 placeholder-slate-400 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-600 transition"
+              />
+            </div>
+
+            <button
+              type="submit"
+              class="w-full py-2.5 px-5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-semibold text-sm shadow-sm shadow-indigo-600/20 transition cursor-pointer"
+            >
+              Create Account
+            </button>
+          </form>
+
+          <p class="text-center text-xs text-slate-500 pt-1">
+            Already have an account?
+            <button
+              type="button"
+              onclick="switchView('login')"
+              class="font-semibold text-indigo-600 hover:text-indigo-700 hover:underline cursor-pointer"
+            >
+              Sign in
+            </button>
+          </p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 4: AUTHENTICATED BOOKMARKS DASHBOARD (templates/bookmarks.html)  -->
+  <!-- ===================================================================== -->
+  <div id="view-dashboard" class="view-panel hidden flex-1 flex flex-col">
+    <!-- Authenticated Navbar -->
+    <header class="sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-slate-200/80">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+        <a href="#" onclick="switchView('dashboard'); return false;" class="flex items-center gap-2.5 group focus:outline-none">
+          <span class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm shadow-indigo-600/20 group-hover:bg-indigo-700 transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0111.186 0z" />
+            </svg>
+          </span>
+          <span class="text-lg font-bold tracking-tight text-slate-900">
+            Mark<span class="text-indigo-600">Vault</span>
+          </span>
+        </a>
+
+        <!-- Current User & Logout -->
+        <div class="flex items-center gap-3">
+          <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-sm font-medium">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <span>alex_dev</span>
+          </div>
+
+          <!-- Wire action="/logout" method="POST" (or href="/logout") in Flask -->
+          <button
+            type="button"
+            onclick="switchView('landing')"
+            class="px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:text-rose-700 hover:bg-rose-50 border border-slate-200 hover:border-rose-200 transition cursor-pointer"
+          >
+            Log Out
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Dashboard Main Area -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-8">
+
+      <!-- Flash Message Area (Success & Error examples) -->
+      <div id="dashboard-flash-area" class="space-y-3">
+        <div
+          role="status"
+          class="flex items-center justify-between gap-3 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800"
+        >
+          <div class="flex items-center gap-2.5">
+            <svg class="h-5 w-5 text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <p>Bookmark saved! Page title and description were fetched automatically.</p>
+          </div>
+          <button
+            type="button"
+            onclick="this.parentElement.remove()"
+            class="text-emerald-700 hover:text-emerald-900 text-xs font-semibold cursor-pointer"
+            aria-label="Dismiss message"
+          >
+            Dismiss
+          </button>
+        </div>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- ADD BOOKMARK FORM CARD                                            -->
+      <!-- ================================================================= -->
+      <section aria-labelledby="add-bookmark-heading" class="bg-white rounded-2xl border border-slate-200/90 shadow-md shadow-slate-200/40 p-6 sm:p-7">
+        <div class="mb-5">
+          <h1 id="add-bookmark-heading" class="text-xl font-bold text-slate-900">Save a New Bookmark</h1>
+          <p class="text-sm text-slate-500">Leave the title blank to auto-fetch it from the webpage.</p>
+        </div>
+
+        <!-- Wire action="/bookmarks/add" method="POST" in Flask -->
+        <form action="#" method="POST" onsubmit="event.preventDefault();" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-4">
+            <!-- Destination URL -->
+            <div class="sm:col-span-7">
+              <label for="bookmark_url" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                Destination URL <span class="text-rose-500">*</span>
+              </label>
+              <input
+                type="url"
+                id="bookmark_url"
+                name="url"
+                required
+                placeholder="https://flask.palletsprojects.com/en/stable/patterns/appfactories/"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50/50 text-slate-900 placeholder-slate-400 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-600 transition"
+              />
+            </div>
+
+            <!-- Optional Custom Title -->
+            <div class="sm:col-span-5">
+              <label for="bookmark_title" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                Custom Title <span class="text-slate-400 font-normal">(Optional)</span>
+              </label>
+              <input
+                type="text"
+                id="bookmark_title"
+                name="title"
+                maxlength="160"
+                placeholder="Auto-scraped if left empty"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50/50 text-slate-900 placeholder-slate-400 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-600 transition"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-end">
+            <!-- Optional Tags -->
+            <div class="sm:col-span-8">
+              <label for="bookmark_tags" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                Tags <span class="text-slate-400 font-normal">(Optional, comma-separated)</span>
+              </label>
+              <input
+                type="text"
+                id="bookmark_tags"
+                name="tags"
+                placeholder="python, flask, backend, architecture"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50/50 text-slate-900 placeholder-slate-400 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-600 transition"
+              />
+            </div>
+
+            <!-- Submit Button -->
+            <div class="sm:col-span-4">
+              <button
+                type="submit"
+                class="w-full py-2.5 px-5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-semibold text-sm shadow-sm shadow-indigo-600/20 flex items-center justify-center gap-2 transition cursor-pointer"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                </svg>
+                <span>Save Bookmark</span>
+              </button>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- FILTER & SEARCH TOOLBAR                                           -->
+      <!-- ================================================================= -->
+      <section aria-label="Filter and search bookmarks" class="space-y-3">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <!-- Status Filter Pills: All / Unread / Read -->
+          <div class="inline-flex items-center p-1 rounded-xl bg-white border border-slate-200/90 shadow-sm self-start">
+            <button
+              type="button"
+              onclick="filterByStatus('all', this)"
+              class="status-pill px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-indigo-600 text-white transition cursor-pointer"
+            >
+              All (4)
+            </button>
+            <button
+              type="button"
+              onclick="filterByStatus('unread', this)"
+              class="status-pill px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer"
+            >
+              Unread (3)
+            </button>
+            <button
+              type="button"
+              onclick="filterByStatus('read', this)"
+              class="status-pill px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer"
+            >
+              Read (1)
+            </button>
+          </div>
+
+          <!-- Keyword Search Input (Wire as GET form ?q=...&status=...&tag=... in Flask) -->
+          <div class="relative w-full md:w-80">
+            <div class="pointer-events-none absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+              </svg>
+            </div>
+            <input
+              type="search"
+              id="bookmark-search"
+              name="q"
+              oninput="filterBookmarks()"
+              placeholder="Search title or URL..."
+              class="w-full pl-10 pr-4 py-2 rounded-xl border border-slate-200 bg-white text-slate-900 placeholder-slate-400 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-600 transition"
+            />
+          </div>
+        </div>
+
+        <!-- Active Tag Filter Indicator Banner (Shown when a tag pill is clicked) -->
+        <div id="active-tag-bar" class="hidden items-center gap-2 text-xs text-slate-600">
+          <span>Filtering by tag:</span>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 font-semibold border border-indigo-200">
+            <span id="active-tag-label">#python</span>
+            <button
+              type="button"
+              onclick="clearTagFilter()"
+              class="hover:text-indigo-950 font-bold cursor-pointer"
+              aria-label="Clear tag filter"
+            >
+              &times;
+            </button>
+          </span>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- BOOKMARK CARDS LIST                                               -->
+      <!-- ================================================================= -->
+      <section aria-label="Saved bookmarks" id="bookmarks-list" class="space-y-4">
+
+        <!-- Bookmark Card 1 (Unread) -->
+        <article
+          data-status="unread"
+          data-tags="python,flask,architecture"
+          class="bookmark-card bg-white rounded-2xl border border-slate-200/90 hover:border-indigo-200 shadow-sm hover:shadow-md transition-all p-5 sm:p-6"
+        >
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+            <div class="space-y-2 min-w-0 flex-1">
+              <!-- Status Badge + Date -->
+              <div class="flex flex-wrap items-center gap-2.5 text-xs">
+                <span class="status-badge inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-semibold bg-amber-50 text-amber-700 border border-amber-200/80">
+                  <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                  Unread
+                </span>
+                <span class="text-slate-400">Saved Nov 30, 2026</span>
+              </div>
+
+              <!-- Title & External Link -->
+              <div>
+                <h2 class="text-base sm:text-lg font-bold text-slate-900 leading-snug">
+                  <a
+                    href="https://flask.palletsprojects.com/en/stable/patterns/appfactories/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="hover:text-indigo-600 transition-colors"
+                  >
+                    Application Factories &mdash; Flask Documentation (3.1.x)
+                  </a>
+                </h2>
+                <a
+                  href="https://flask.palletsprojects.com/en/stable/patterns/appfactories/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1 text-xs font-medium text-indigo-600 hover:underline truncate max-w-full mt-0.5"
+                >
+                  <span>https://flask.palletsprojects.com/en/stable/patterns/appfactories/</span>
+                  <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+                  </svg>
+                </a>
+              </div>
+
+              <!-- Scraped Summary / Description -->
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Learn how to structure larger Flask applications using a factory function to support multiple configurations, isolated unit testing, and clean blueprint registration.
+              </p>
+
+              <!-- Clickable Tag Pills -->
+              <div class="pt-1 flex flex-wrap items-center gap-1.5">
+                <button type="button" onclick="filterByTag('python')" class="px-2.5 py-0.5 rounded-md text-xs font-medium bg-slate-100 hover:bg-indigo-50 text-slate-600 hover:text-indigo-700 border border-slate-200/80 transition cursor-pointer">#python</button>
+                <button type="button" onclick="filterByTag('flask')" class="px-2.5 py-0.5 rounded-md text-xs font-medium bg-slate-100 hover:bg-indigo-50 text-slate-600 hover:text-indigo-700 border border-slate-200/80 transition cursor-pointer">#flask</button>
+                <button type="button" onclick="filterByTag('architecture')" class="px-2.5 py-0.5 rounded-md text-xs font-medium bg-slate-100 hover:bg-indigo-50 text-slate-600 hover:text-indigo-700 border border-slate-200/80 transition cursor-pointer">#architecture</button>
+              </div>
+            </div>
+
+            <!-- Card Action Buttons (Wire as POST forms in Flask) -->
+            <div class="flex sm:flex-col items-center sm:items-end gap-2 shrink-0 pt-1 sm:pt-0">
+              <button
+                type="button"
+                onclick="toggleReadState(this)"
+                class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200/80 transition cursor-pointer whitespace-nowrap"
+              >
+                Mark as Read
+              </button>
+              <button
+                type="button"
+                onclick="this.closest('.bookmark-card').remove()"
+                class="px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-500 hover:text-rose-700 hover:bg-rose-50 border border-slate-200 hover:border-rose-200 transition cursor-pointer whitespace-nowrap"
+              >
+                Delete
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Bookmark Card 2 (Unread) -->
+        <article
+          data-status="unread"
+          data-tags="security,auth,flask"
+          class="bookmark-card bg-white rounded-2xl border border-slate-200/90 hover:border-indigo-200 shadow-sm hover:shadow-md transition-all p-5 sm:p-6"
+        >
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+            <div class="space-y-2 min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-2.5 text-xs">
+                <span class="status-badge inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-semibold bg-amber-50 text-amber-700 border border-amber-200/80">
+                  <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                  Unread
+                </span>
+                <span class="text-slate-400">Saved Nov 28, 2026</span>
+              </div>
+
+              <div>
+                <h2 class="text-base sm:text-lg font-bold text-slate-900 leading-snug">
+                  <a
+                    href="https://werkzeug.palletsprojects.com/en/stable/utils/#module-werkzeug.security"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="hover:text-indigo-600 transition-colors"
+                  >
+                    Password Hashing Utilities &mdash; Werkzeug Security Documentation
+                  </a>
+                </h2>
+                <a
+                  href="https://werkzeug.palletsprojects.com/en/stable/utils/#module-werkzeug.security"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1 text-xs font-medium text-indigo-600 hover:underline truncate max-w-full mt-0.5"
+                >
+                  <span>https://werkzeug.palletsprojects.com/en/stable/utils/#module-werkzeug.security</span>
+                  <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+                  </svg>
+                </a>
+              </div>
+
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Reference guide for generate_password_hash and check_password_hash using salted scrypt and pbkdf2 digests for safe user credential storage.
+              </p>
+
+              <div class="pt-1 flex flex-wrap items-center gap-1.5">
+                <button type="button" onclick="filterByTag('security')" class="px-2.5 py-0.5 rounded-md text-xs font-medium bg-slate-100 hover:bg-indigo-50 text-slate-600 hover:text-indigo-700 border border-slate-200/80 transition cursor-pointer">#security</button>
+                <button type="button" onclick="filterByTag('auth')" class="px-2.5 py-0.5 rounded-md text-xs font-medium bg-slate-100 hover:bg-indigo-50 text-slate-600 hover:text-indigo-700 border border-slate-200/80 transition cursor-pointer">#auth</button>
+                <button type="button" onclick="filterByTag('flask')" class="px-2.5 py-0.5 rounded-md text-xs font-medium bg-slate-100 hover:bg-indigo-50 text-slate-600 hover:text-indigo-700 border border-slate-200/80 transition cursor-pointer">#flask</button>
+              </div>
+            </div>
+
+            <div class="flex sm:flex-col items-center sm:items-end gap-2 shrink-0 pt-1 sm:pt-0">
+              <button
+                type="button"
+                onclick="toggleReadState(this)"
+                class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200/80 transition cursor-pointer whitespace-nowrap"
+              >
+                Mark as Read
+              </button>
+              <button
+                type="button"
+                onclick="this.closest('.bookmark-card').remove()"
+                class="px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-500 hover:text-rose-700 hover:bg-rose-50 border border-slate-200 hover:border-rose-200 transition cursor-pointer whitespace-nowrap"
+              >
+                Delete
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Bookmark Card 3 (Read) -->
+        <article
+          data-status="read"
+          data-tags="scraping,python,html"
+          class="bookmark-card bg-white/80 rounded-2xl border border-slate-200/90 hover:border-indigo-200 shadow-sm hover:shadow-md transition-all p-5 sm:p-6"
+        >
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+            <div class="space-y-2 min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-2.5 text-xs">
+                <span class="status-badge inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/80">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                  Read
+                </span>
+                <span class="text-slate-400">Saved Nov 25, 2026</span>
+              </div>
+
+              <div>
+                <h2 class="text-base sm:text-lg font-bold text-slate-700 leading-snug">
+                  <a
+                    href="https://www.crummy.com/software/BeautifulSoup/bs4/doc/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="hover:text-indigo-600 transition-colors"
+                  >
+                    Beautiful Soup 4 Documentation &mdash; HTML &amp; XML Parsing
+                  </a>
+                </h2>
+                <a
+                  href="https://www.crummy.com/software/BeautifulSoup/bs4/doc/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1 text-xs font-medium text-indigo-600 hover:underline truncate max-w-full mt-0.5"
+                >
+                  <span>https://www.crummy.com/software/BeautifulSoup/bs4/doc/</span>
+                  <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+                  </svg>
+                </a>
+              </div>
+
+              <p class="text-sm text-slate-500 leading-relaxed">
+                Quickly extract title tags, OpenGraph metadata, and descriptions from fetched HTML documents using CSS selectors and soup.find().
+              </p>
+
+              <div class="pt-1 flex flex-wrap items-center gap-1.5">
+                <button type="button" onclick="filterByTag('scraping')" class="px-2.5 py-0.5 rounded-md text-xs font-medium bg-slate-100 hover:bg-indigo-50 text-slate-600 hover:text-indigo-700 border border-slate-200/80 transition cursor-pointer">#scraping</button>
+                <button type="button" onclick="filterByTag('python')" class="px-2.5 py-0.5 rounded-md text-xs font-medium bg-slate-100 hover:bg-indigo-50 text-slate-600 hover:text-indigo-700 border border-slate-200/80 transition cursor-pointer">#python</button>
+                <button type="button" onclick="filterByTag('html')" class="px-2.5 py-0.5 rounded-md text-xs font-medium bg-slate-100 hover:bg-indigo-50 text-slate-600 hover:text-indigo-700 border border-slate-200/80 transition cursor-pointer">#html</button>
+              </div>
+            </div>
+
+            <div class="flex sm:flex-col items-center sm:items-end gap-2 shrink-0 pt-1 sm:pt-0">
+              <button
+                type="button"
+                onclick="toggleReadState(this)"
+                class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 transition cursor-pointer whitespace-nowrap"
+              >
+                Mark Unread
+              </button>
+              <button
+                type="button"
+                onclick="this.closest('.bookmark-card').remove()"
+                class="px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-500 hover:text-rose-700 hover:bg-rose-50 border border-slate-200 hover:border-rose-200 transition cursor-pointer whitespace-nowrap"
+              >
+                Delete
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Bookmark Card 4 (Unread — Fallback Metadata Example) -->
+        <article
+          data-status="unread"
+          data-tags="database,sqlalchemy"
+          class="bookmark-card bg-white rounded-2xl border border-slate-200/90 hover:border-indigo-200 shadow-sm hover:shadow-md transition-all p-5 sm:p-6"
+        >
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+            <div class="space-y-2 min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-2.5 text-xs">
+                <span class="status-badge inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-semibold bg-amber-50 text-amber-700 border border-amber-200/80">
+                  <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                  Unread
+                </span>
+                <span class="text-slate-400">Saved Nov 22, 2026</span>
+              </div>
+
+              <div>
+                <h2 class="text-base sm:text-lg font-bold text-slate-900 leading-snug">
+                  <a
+                    href="https://docs.sqlalchemy.org/en/20/orm/basic_relationships.html"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="hover:text-indigo-600 transition-colors"
+                  >
+                    Basic Relationship Patterns &mdash; SQLAlchemy 2.0 Documentation
+                  </a>
+                </h2>
+                <a
+                  href="https://docs.sqlalchemy.org/en/20/orm/basic_relationships.html"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1 text-xs font-medium text-indigo-600 hover:underline truncate max-w-full mt-0.5"
+                >
+                  <span>https://docs.sqlalchemy.org/en/20/orm/basic_relationships.html</span>
+                  <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+                  </svg>
+                </a>
+              </div>
+
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Configuring one-to-many foreign keys and Mapped relationships between parent User models and child Bookmark records.
+              </p>
+
+              <div class="pt-1 flex flex-wrap items-center gap-1.5">
+                <button type="button" onclick="filterByTag('database')" class="px-2.5 py-0.5 rounded-md text-xs font-medium bg-slate-100 hover:bg-indigo-50 text-slate-600 hover:text-indigo-700 border border-slate-200/80 transition cursor-pointer">#database</button>
+                <button type="button" onclick="filterByTag('sqlalchemy')" class="px-2.5 py-0.5 rounded-md text-xs font-medium bg-slate-100 hover:bg-indigo-50 text-slate-600 hover:text-indigo-700 border border-slate-200/80 transition cursor-pointer">#sqlalchemy</button>
+              </div>
+            </div>
+
+            <div class="flex sm:flex-col items-center sm:items-end gap-2 shrink-0 pt-1 sm:pt-0">
+              <button
+                type="button"
+                onclick="toggleReadState(this)"
+                class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200/80 transition cursor-pointer whitespace-nowrap"
+              >
+                Mark as Read
+              </button>
+              <button
+                type="button"
+                onclick="this.closest('.bookmark-card').remove()"
+                class="px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-500 hover:text-rose-700 hover:bg-rose-50 border border-slate-200 hover:border-rose-200 transition cursor-pointer whitespace-nowrap"
+              >
+                Delete
+              </button>
+            </div>
+          </div>
+        </article>
+
+      </section>
+    </main>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SHARED MINIMAL FOOTER                                                 -->
+  <!-- ===================================================================== -->
+  <footer class="border-t border-slate-200/80 bg-white mt-auto">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <p>&copy; 2026 MarkVault. Personal Read-It-Later Manager.</p>
+      <p>Clean semantic HTML &amp; Tailwind CSS templates.</p>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- DISCREET FLOATING TEMPLATE PREVIEW SWITCHER (Remove when splitting)   -->
+  <!-- ===================================================================== -->
+  <div
+    aria-label="Template Preview Switcher"
+    class="fixed bottom-4 right-4 z-50 flex flex-wrap items-center gap-1.5 bg-slate-900/95 backdrop-blur text-white px-3.5 py-2 rounded-2xl shadow-xl border border-slate-700/80 text-xs"
+  >
+    <span class="text-slate-400 font-medium mr-1">Template Preview Switcher:</span>
+    <button
+      type="button"
+      data-target="landing"
+      onclick="switchView('landing')"
+      class="preview-tab px-2.5 py-1 rounded-lg font-semibold bg-indigo-600 text-white transition cursor-pointer"
+    >
+      Landing
+    </button>
+    <button
+      type="button"
+      data-target="login"
+      onclick="switchView('login')"
+      class="preview-tab px-2.5 py-1 rounded-lg font-medium text-slate-300 hover:text-white hover:bg-slate-800 transition cursor-pointer"
+    >
+      Login
+    </button>
+    <button
+      type="button"
+      data-target="register"
+      onclick="switchView('register')"
+      class="preview-tab px-2.5 py-1 rounded-lg font-medium text-slate-300 hover:text-white hover:bg-slate-800 transition cursor-pointer"
+    >
+      Register
+    </button>
+    <button
+      type="button"
+      data-target="dashboard"
+      onclick="switchView('dashboard')"
+      class="preview-tab px-2.5 py-1 rounded-lg font-medium text-slate-300 hover:text-white hover:bg-slate-800 transition cursor-pointer"
+    >
+      Dashboard
+    </button>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MINIMAL CLIENT-SIDE PREVIEW & FILTER INTERACTIVITY                    -->
+  <!-- ===================================================================== -->
+  <script>
+    let currentStatusFilter = 'all';
+    let currentTagFilter = '';
+
+    /**
+     * Switches between the 4 page mockups (Landing, Login, Register, Dashboard).
+     */
+    function switchView(viewName) {
+      document.querySelectorAll('.view-panel').forEach((panel) => {
+        panel.classList.add('hidden');
+      });
+
+      const activePanel = document.getElementById(`view-${viewName}`);
+      if (activePanel) {
+        activePanel.classList.remove('hidden');
+      }
+
+      document.querySelectorAll('.preview-tab').forEach((tab) => {
+        if (tab.dataset.target === viewName) {
+          tab.className = 'preview-tab px-2.5 py-1 rounded-lg font-semibold bg-indigo-600 text-white transition cursor-pointer';
+        } else {
+          tab.className = 'preview-tab px-2.5 py-1 rounded-lg font-medium text-slate-300 hover:text-white hover:bg-slate-800 transition cursor-pointer';
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /**
+     * Filters dashboard bookmark cards by status pill, tag pill, and search input.
+     */
+    function filterBookmarks() {
+      const query = (document.getElementById('bookmark-search')?.value || '').toLowerCase().trim();
+
+      document.querySelectorAll('.bookmark-card').forEach((card) => {
+        const status = card.dataset.status || '';
+        const tags = (card.dataset.tags || '').split(',');
+        const textContent = card.textContent.toLowerCase();
+
+        const matchesStatus = currentStatusFilter === 'all' || status === currentStatusFilter;
+        const matchesTag = !currentTagFilter || tags.includes(currentTagFilter);
+        const matchesQuery = !query || textContent.includes(query);
+
+        card.classList.toggle('hidden', !(matchesStatus && matchesTag && matchesQuery));
+      });
+    }
+
+    function filterByStatus(status, btnEl) {
+      currentStatusFilter = status;
+      document.querySelectorAll('.status-pill').forEach((pill) => {
+        pill.className = 'status-pill px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer';
+      });
+      btnEl.className = 'status-pill px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-indigo-600 text-white transition cursor-pointer';
+      filterBookmarks();
+    }
+
+    function filterByTag(tag) {
+      currentTagFilter = tag;
+      const bar = document.getElementById('active-tag-bar');
+      const label = document.getElementById('active-tag-label');
+      label.textContent = `#${tag}`;
+      bar.classList.remove('hidden');
+      bar.classList.add('flex');
+      filterBookmarks();
+    }
+
+    function clearTagFilter() {
+      currentTagFilter = '';
+      const bar = document.getElementById('active-tag-bar');
+      bar.classList.add('hidden');
+      bar.classList.remove('flex');
+      filterBookmarks();
+    }
+
+    /**
+     * Toggles Read / Unread visual badge state in the UI mockup.
+     */
+    function toggleReadState(buttonEl) {
+      const card = buttonEl.closest('.bookmark-card');
+      const badge = card.querySelector('.status-badge');
+      const isCurrentlyUnread = card.dataset.status === 'unread';
+
+      if (isCurrentlyUnread) {
+        card.dataset.status = 'read';
+        badge.className = 'status-badge inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/80';
+        badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Read';
+        buttonEl.className = 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 transition cursor-pointer whitespace-nowrap';
+        buttonEl.textContent = 'Mark Unread';
+      } else {
+        card.dataset.status = 'unread';
+        badge.className = 'status-badge inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-semibold bg-amber-50 text-amber-700 border border-amber-200/80';
+        badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>Unread';
+        buttonEl.className = 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200/80 transition cursor-pointer whitespace-nowrap';
+        buttonEl.textContent = 'Mark as Read';
+      }
+
+      filterBookmarks();
+    }
+  </script>
+</body>
+</html>

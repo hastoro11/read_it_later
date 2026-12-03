@@ -1,0 +1,560 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <div id="view-dashboard" class="view-panel flex-1 flex flex-col">
+    <!-- Authenticated Navbar -->
+    <header class="sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-slate-200/80">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+        <a href="#" onclick="switchView('dashboard'); return false;"
+           class="flex items-center gap-2.5 group focus:outline-none">
+          <span
+              class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm shadow-indigo-600/20 group-hover:bg-indigo-700 transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"
+                 aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0111.186 0z"/>
+            </svg>
+          </span>
+          <span class="text-lg font-bold tracking-tight text-slate-900">
+            Mark<span class="text-indigo-600">Vault</span>
+          </span>
+        </a>
+
+        <!-- Current User & Logout -->
+        <div class="flex items-center gap-3">
+          <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-sm font-medium">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <span>alex_dev</span>
+          </div>
+
+          <!-- Wire action="/logout" method="POST" (or href="/logout") in Flask -->
+          <button
+              type="button"
+              onclick="switchView('landing')"
+              class="px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:text-rose-700 hover:bg-rose-50 border border-slate-200 hover:border-rose-200 transition cursor-pointer"
+          >
+            Log Out
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Dashboard Main Area -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-8">
+
+      <!-- Flash Message Area (Success & Error examples) -->
+      <div id="dashboard-flash-area" class="space-y-3">
+        <div
+            role="status"
+            class="flex items-center justify-between gap-3 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800"
+        >
+          <div class="flex items-center gap-2.5">
+            <svg class="h-5 w-5 text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2"
+                 viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <p>Bookmark saved! Page title and description were fetched automatically.</p>
+          </div>
+          <button
+              type="button"
+              onclick="this.parentElement.remove()"
+              class="text-emerald-700 hover:text-emerald-900 text-xs font-semibold cursor-pointer"
+              aria-label="Dismiss message"
+          >
+            Dismiss
+          </button>
+        </div>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- ADD BOOKMARK FORM CARD                                            -->
+      <!-- ================================================================= -->
+      <section aria-labelledby="add-bookmark-heading"
+               class="bg-white rounded-2xl border border-slate-200/90 shadow-md shadow-slate-200/40 p-6 sm:p-7">
+        <div class="mb-5">
+          <h1 id="add-bookmark-heading" class="text-xl font-bold text-slate-900">Save a New Bookmark</h1>
+          <p class="text-sm text-slate-500">Leave the title blank to auto-fetch it from the webpage.</p>
+        </div>
+
+        <!-- Wire action="/bookmarks/add" method="POST" in Flask -->
+        <form action="#" method="POST" onsubmit="event.preventDefault();" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-4">
+            <!-- Destination URL -->
+            <div class="sm:col-span-7">
+              <label for="bookmark_url" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                Destination URL <span class="text-rose-500">*</span>
+              </label>
+              <input
+                  type="url"
+                  id="bookmark_url"
+                  name="url"
+                  required
+                  placeholder="https://flask.palletsprojects.com/en/stable/patterns/appfactories/"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50/50 text-slate-900 placeholder-slate-400 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-600 transition"
+              />
+            </div>
+
+            <!-- Optional Custom Title -->
+            <div class="sm:col-span-5">
+              <label for="bookmark_title" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                Custom Title <span class="text-slate-400 font-normal">(Optional)</span>
+              </label>
+              <input
+                  type="text"
+                  id="bookmark_title"
+                  name="title"
+                  maxlength="160"
+                  placeholder="Auto-scraped if left empty"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50/50 text-slate-900 placeholder-slate-400 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-600 transition"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-end">
+            <!-- Optional Tags -->
+            <div class="sm:col-span-8">
+              <label for="bookmark_tags" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                Tags <span class="text-slate-400 font-normal">(Optional, comma-separated)</span>
+              </label>
+              <input
+                  type="text"
+                  id="bookmark_tags"
+                  name="tags"
+                  placeholder="python, flask, backend, architecture"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50/50 text-slate-900 placeholder-slate-400 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-600 transition"
+              />
+            </div>
+
+            <!-- Submit Button -->
+            <div class="sm:col-span-4">
+              <button
+                  type="submit"
+                  class="w-full py-2.5 px-5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-semibold text-sm shadow-sm shadow-indigo-600/20 flex items-center justify-center gap-2 transition cursor-pointer"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"
+                     aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/>
+                </svg>
+                <span>Save Bookmark</span>
+              </button>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- FILTER & SEARCH TOOLBAR                                           -->
+      <!-- ================================================================= -->
+      <section aria-label="Filter and search bookmarks" class="space-y-3">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <!-- Status Filter Pills: All / Unread / Read -->
+          <div class="inline-flex items-center p-1 rounded-xl bg-white border border-slate-200/90 shadow-sm self-start">
+            <button
+                type="button"
+                onclick="filterByStatus('all', this)"
+                class="status-pill px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-indigo-600 text-white transition cursor-pointer"
+            >
+              All (4)
+            </button>
+            <button
+                type="button"
+                onclick="filterByStatus('unread', this)"
+                class="status-pill px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer"
+            >
+              Unread (3)
+            </button>
+            <button
+                type="button"
+                onclick="filterByStatus('read', this)"
+                class="status-pill px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer"
+            >
+              Read (1)
+            </button>
+          </div>
+
+          <!-- Keyword Search Input (Wire as GET form ?q=...&status=...&tag=... in Flask) -->
+          <div class="relative w-full md:w-80">
+            <div class="pointer-events-none absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+                   aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/>
+              </svg>
+            </div>
+            <input
+                type="search"
+                id="bookmark-search"
+                name="q"
+                oninput="filterBookmarks()"
+                placeholder="Search title or URL..."
+                class="w-full pl-10 pr-4 py-2 rounded-xl border border-slate-200 bg-white text-slate-900 placeholder-slate-400 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-600 transition"
+            />
+          </div>
+        </div>
+
+        <!-- Active Tag Filter Indicator Banner (Shown when a tag pill is clicked) -->
+        <div id="active-tag-bar" class="hidden items-center gap-2 text-xs text-slate-600">
+          <span>Filtering by tag:</span>
+          <span
+              class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 font-semibold border border-indigo-200">
+            <span id="active-tag-label">#python</span>
+            <button
+                type="button"
+                onclick="clearTagFilter()"
+                class="hover:text-indigo-950 font-bold cursor-pointer"
+                aria-label="Clear tag filter"
+            >
+              &times;
+            </button>
+          </span>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- BOOKMARK CARDS LIST                                               -->
+      <!-- ================================================================= -->
+      <section aria-label="Saved bookmarks" id="bookmarks-list" class="space-y-4">
+
+        <!-- Bookmark Card 1 (Unread) -->
+        <article
+            data-status="unread"
+            data-tags="python,flask,architecture"
+            class="bookmark-card bg-white rounded-2xl border border-slate-200/90 hover:border-indigo-200 shadow-sm hover:shadow-md transition-all p-5 sm:p-6"
+        >
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+            <div class="space-y-2 min-w-0 flex-1">
+              <!-- Status Badge + Date -->
+              <div class="flex flex-wrap items-center gap-2.5 text-xs">
+                <span
+                    class="status-badge inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-semibold bg-amber-50 text-amber-700 border border-amber-200/80">
+                  <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                  Unread
+                </span>
+                <span class="text-slate-400">Saved Nov 30, 2026</span>
+              </div>
+
+              <!-- Title & External Link -->
+              <div>
+                <h2 class="text-base sm:text-lg font-bold text-slate-900 leading-snug">
+                  <a
+                      href="https://flask.palletsprojects.com/en/stable/patterns/appfactories/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="hover:text-indigo-600 transition-colors"
+                  >
+                    Application Factories &mdash; Flask Documentation (3.1.x)
+                  </a>
+                </h2>
+                <a
+                    href="https://flask.palletsprojects.com/en/stable/patterns/appfactories/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1 text-xs font-medium text-indigo-600 hover:underline truncate max-w-full mt-0.5"
+                >
+                  <span>https://flask.palletsprojects.com/en/stable/patterns/appfactories/</span>
+                  <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2"
+                       viewBox="0 0 24 24"
+                       aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                          d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/>
+                  </svg>
+                </a>
+              </div>
+
+              <!-- Scraped Summary / Description -->
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Learn how to structure larger Flask applications using a factory function to support multiple
+                configurations, isolated unit testing, and clean blueprint registration.
+              </p>
+
+              <!-- Clickable Tag Pills -->
+              <div class="pt-1 flex flex-wrap items-center gap-1.5">
+                <button type="button" onclick="filterByTag('python')"
+                        class="px-2.5 py-0.5 rounded-md text-xs font-medium bg-slate-100 hover:bg-indigo-50 text-slate-600 hover:text-indigo-700 border border-slate-200/80 transition cursor-pointer">
+                  #python
+                </button>
+                <button type="button" onclick="filterByTag('flask')"
+                        class="px-2.5 py-0.5 rounded-md text-xs font-medium bg-slate-100 hover:bg-indigo-50 text-slate-600 hover:text-indigo-700 border border-slate-200/80 transition cursor-pointer">
+                  #flask
+                </button>
+                <button type="button" onclick="filterByTag('architecture')"
+                        class="px-2.5 py-0.5 rounded-md text-xs font-medium bg-slate-100 hover:bg-indigo-50 text-slate-600 hover:text-indigo-700 border border-slate-200/80 transition cursor-pointer">
+                  #architecture
+                </button>
+              </div>
+            </div>
+
+            <!-- Card Action Buttons (Wire as POST forms in Flask) -->
+            <div class="flex sm:flex-col items-center sm:items-end gap-2 shrink-0 pt-1 sm:pt-0">
+              <button
+                  type="button"
+                  onclick="toggleReadState(this)"
+                  class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200/80 transition cursor-pointer whitespace-nowrap"
+              >
+                Mark as Read
+              </button>
+              <button
+                  type="button"
+                  onclick="this.closest('.bookmark-card').remove()"
+                  class="px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-500 hover:text-rose-700 hover:bg-rose-50 border border-slate-200 hover:border-rose-200 transition cursor-pointer whitespace-nowrap"
+              >
+                Delete
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Bookmark Card 2 (Unread) -->
+        <article
+            data-status="unread"
+            data-tags="security,auth,flask"
+            class="bookmark-card bg-white rounded-2xl border border-slate-200/90 hover:border-indigo-200 shadow-sm hover:shadow-md transition-all p-5 sm:p-6"
+        >
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+            <div class="space-y-2 min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-2.5 text-xs">
+                <span
+                    class="status-badge inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-semibold bg-amber-50 text-amber-700 border border-amber-200/80">
+                  <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                  Unread
+                </span>
+                <span class="text-slate-400">Saved Nov 28, 2026</span>
+              </div>
+
+              <div>
+                <h2 class="text-base sm:text-lg font-bold text-slate-900 leading-snug">
+                  <a
+                      href="https://werkzeug.palletsprojects.com/en/stable/utils/#module-werkzeug.security"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="hover:text-indigo-600 transition-colors"
+                  >
+                    Password Hashing Utilities &mdash; Werkzeug Security Documentation
+                  </a>
+                </h2>
+                <a
+                    href="https://werkzeug.palletsprojects.com/en/stable/utils/#module-werkzeug.security"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1 text-xs font-medium text-indigo-600 hover:underline truncate max-w-full mt-0.5"
+                >
+                  <span>https://werkzeug.palletsprojects.com/en/stable/utils/#module-werkzeug.security</span>
+                  <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2"
+                       viewBox="0 0 24 24"
+                       aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                          d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/>
+                  </svg>
+                </a>
+              </div>
+
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Reference guide for generate_password_hash and check_password_hash using salted scrypt and pbkdf2
+                digests
+                for safe user credential storage.
+              </p>
+
+              <div class="pt-1 flex flex-wrap items-center gap-1.5">
+                <button type="button" onclick="filterByTag('security')"
+                        class="px-2.5 py-0.5 rounded-md text-xs font-medium bg-slate-100 hover:bg-indigo-50 text-slate-600 hover:text-indigo-700 border border-slate-200/80 transition cursor-pointer">
+                  #security
+                </button>
+                <button type="button" onclick="filterByTag('auth')"
+                        class="px-2.5 py-0.5 rounded-md text-xs font-medium bg-slate-100 hover:bg-indigo-50 text-slate-600 hover:text-indigo-700 border border-slate-200/80 transition cursor-pointer">
+                  #auth
+                </button>
+                <button type="button" onclick="filterByTag('flask')"
+                        class="px-2.5 py-0.5 rounded-md text-xs font-medium bg-slate-100 hover:bg-indigo-50 text-slate-600 hover:text-indigo-700 border border-slate-200/80 transition cursor-pointer">
+                  #flask
+                </button>
+              </div>
+            </div>
+
+            <div class="flex sm:flex-col items-center sm:items-end gap-2 shrink-0 pt-1 sm:pt-0">
+              <button
+                  type="button"
+                  onclick="toggleReadState(this)"
+                  class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200/80 transition cursor-pointer whitespace-nowrap"
+              >
+                Mark as Read
+              </button>
+              <button
+                  type="button"
+                  onclick="this.closest('.bookmark-card').remove()"
+                  class="px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-500 hover:text-rose-700 hover:bg-rose-50 border border-slate-200 hover:border-rose-200 transition cursor-pointer whitespace-nowrap"
+              >
+                Delete
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Bookmark Card 3 (Read) -->
+        <article
+            data-status="read"
+            data-tags="scraping,python,html"
+            class="bookmark-card bg-white/80 rounded-2xl border border-slate-200/90 hover:border-indigo-200 shadow-sm hover:shadow-md transition-all p-5 sm:p-6"
+        >
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+            <div class="space-y-2 min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-2.5 text-xs">
+                <span
+                    class="status-badge inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/80">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                  Read
+                </span>
+                <span class="text-slate-400">Saved Nov 25, 2026</span>
+              </div>
+
+              <div>
+                <h2 class="text-base sm:text-lg font-bold text-slate-700 leading-snug">
+                  <a
+                      href="https://www.crummy.com/software/BeautifulSoup/bs4/doc/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="hover:text-indigo-600 transition-colors"
+                  >
+                    Beautiful Soup 4 Documentation &mdash; HTML &amp; XML Parsing
+                  </a>
+                </h2>
+                <a
+                    href="https://www.crummy.com/software/BeautifulSoup/bs4/doc/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1 text-xs font-medium text-indigo-600 hover:underline truncate max-w-full mt-0.5"
+                >
+                  <span>https://www.crummy.com/software/BeautifulSoup/bs4/doc/</span>
+                  <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2"
+                       viewBox="0 0 24 24"
+                       aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                          d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/>
+                  </svg>
+                </a>
+              </div>
+
+              <p class="text-sm text-slate-500 leading-relaxed">
+                Quickly extract title tags, OpenGraph metadata, and descriptions from fetched HTML documents using CSS
+                selectors and soup.find().
+              </p>
+
+              <div class="pt-1 flex flex-wrap items-center gap-1.5">
+                <button type="button" onclick="filterByTag('scraping')"
+                        class="px-2.5 py-0.5 rounded-md text-xs font-medium bg-slate-100 hover:bg-indigo-50 text-slate-600 hover:text-indigo-700 border border-slate-200/80 transition cursor-pointer">
+                  #scraping
+                </button>
+                <button type="button" onclick="filterByTag('python')"
+                        class="px-2.5 py-0.5 rounded-md text-xs font-medium bg-slate-100 hover:bg-indigo-50 text-slate-600 hover:text-indigo-700 border border-slate-200/80 transition cursor-pointer">
+                  #python
+                </button>
+                <button type="button" onclick="filterByTag('html')"
+                        class="px-2.5 py-0.5 rounded-md text-xs font-medium bg-slate-100 hover:bg-indigo-50 text-slate-600 hover:text-indigo-700 border border-slate-200/80 transition cursor-pointer">
+                  #html
+                </button>
+              </div>
+            </div>
+
+            <div class="flex sm:flex-col items-center sm:items-end gap-2 shrink-0 pt-1 sm:pt-0">
+              <button
+                  type="button"
+                  onclick="toggleReadState(this)"
+                  class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 transition cursor-pointer whitespace-nowrap"
+              >
+                Mark Unread
+              </button>
+              <button
+                  type="button"
+                  onclick="this.closest('.bookmark-card').remove()"
+                  class="px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-500 hover:text-rose-700 hover:bg-rose-50 border border-slate-200 hover:border-rose-200 transition cursor-pointer whitespace-nowrap"
+              >
+                Delete
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Bookmark Card 4 (Unread — Fallback Metadata Example) -->
+        <article
+            data-status="unread"
+            data-tags="database,sqlalchemy"
+            class="bookmark-card bg-white rounded-2xl border border-slate-200/90 hover:border-indigo-200 shadow-sm hover:shadow-md transition-all p-5 sm:p-6"
+        >
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+            <div class="space-y-2 min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-2.5 text-xs">
+                <span
+                    class="status-badge inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-semibold bg-amber-50 text-amber-700 border border-amber-200/80">
+                  <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                  Unread
+                </span>
+                <span class="text-slate-400">Saved Nov 22, 2026</span>
+              </div>
+
+              <div>
+                <h2 class="text-base sm:text-lg font-bold text-slate-900 leading-snug">
+                  <a
+                      href="https://docs.sqlalchemy.org/en/20/orm/basic_relationships.html"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="hover:text-indigo-600 transition-colors"
+                  >
+                    Basic Relationship Patterns &mdash; SQLAlchemy 2.0 Documentation
+                  </a>
+                </h2>
+                <a
+                    href="https://docs.sqlalchemy.org/en/20/orm/basic_relationships.html"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1 text-xs font-medium text-indigo-600 hover:underline truncate max-w-full mt-0.5"
+                >
+                  <span>https://docs.sqlalchemy.org/en/20/orm/basic_relationships.html</span>
+                  <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2"
+                       viewBox="0 0 24 24"
+                       aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                          d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/>
+                  </svg>
+                </a>
+              </div>
+
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Configuring one-to-many foreign keys and Mapped relationships between parent User models and child
+                Bookmark records.
+              </p>
+
+              <div class="pt-1 flex flex-wrap items-center gap-1.5">
+                <button type="button" onclick="filterByTag('database')"
+                        class="px-2.5 py-0.5 rounded-md text-xs font-medium bg-slate-100 hover:bg-indigo-50 text-slate-600 hover:text-indigo-700 border border-slate-200/80 transition cursor-pointer">
+                  #database
+                </button>
+                <button type="button" onclick="filterByTag('sqlalchemy')"
+                        class="px-2.5 py-0.5 rounded-md text-xs font-medium bg-slate-100 hover:bg-indigo-50 text-slate-600 hover:text-indigo-700 border border-slate-200/80 transition cursor-pointer">
+                  #sqlalchemy
+                </button>
+              </div>
+            </div>
+
+            <div class="flex sm:flex-col items-center sm:items-end gap-2 shrink-0 pt-1 sm:pt-0">
+              <button
+                  type="button"
+                  onclick="toggleReadState(this)"
+                  class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200/80 transition cursor-pointer whitespace-nowrap"
+              >
+                Mark as Read
+              </button>
+              <button
+                  type="button"
+                  onclick="this.closest('.bookmark-card').remove()"
+                  class="px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-500 hover:text-rose-700 hover:bg-rose-50 border border-slate-200 hover:border-rose-200 transition cursor-pointer whitespace-nowrap"
+              >
+                Delete
+              </button>
+            </div>
+          </div>
+        </article>
+
+      </section>
+    </main>
+  </div>
+{% endblock %}
