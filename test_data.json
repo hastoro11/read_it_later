@@ -1,0 +1,196 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "username": "alex_reader",
+      "email": "alex.reader@example.com",
+      "password": "test-password-1",
+      "bookmarks": [
+        {
+          "id": 1,
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
+          "title": "JavaScript Guide",
+          "description": "A comprehensive guide to JavaScript language features, APIs, and concepts.",
+          "read": true,
+          "created_at": "2025-01-18T09:42:00+00:00",
+          "tags": ["programming", "javascript", "reference"]
+        },
+        {
+          "id": 2,
+          "url": "https://martinfowler.com/articles/microservices.html",
+          "title": "Microservices",
+          "description": "An introduction to microservice architecture and its trade-offs.",
+          "read": false,
+          "created_at": "2025-03-07T16:15:00+00:00",
+          "tags": ["architecture", "programming"]
+        },
+        {
+          "id": 13,
+          "url": "https://docs.python.org/3/library/",
+          "title": "Python Standard Library",
+          "description": "Reference documentation for modules included with Python.",
+          "read": true,
+          "created_at": "2025-10-22T11:08:00+00:00",
+          "tags": ["programming", "python", "reference"]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "username": "sam_saves",
+      "email": "sam.saves@example.com",
+      "password": "test-password-2",
+      "bookmarks": [
+        {
+          "id": 3,
+          "url": "https://www.nature.com/articles/d41586-020-00001-y",
+          "title": "A guide to the basics of climate change",
+          "description": "An accessible overview of climate change, its causes, and its effects.",
+          "read": false,
+          "created_at": "2024-11-03T08:30:00+00:00",
+          "tags": ["science", "climate"]
+        },
+        {
+          "id": 4,
+          "url": "https://www.khanacademy.org/",
+          "title": "Khan Academy",
+          "description": "Free lessons and practice in subjects including math, science, and the humanities.",
+          "read": true,
+          "created_at": "2025-02-26T14:20:00+00:00",
+          "tags": ["learning", "education"]
+        },
+        {
+          "id": 14,
+          "url": "https://www.edx.org/",
+          "title": "edX Online Courses",
+          "description": "Online courses and programs from universities and institutions around the world.",
+          "read": false,
+          "created_at": "2025-12-12T19:05:00+00:00",
+          "tags": ["learning", "education", "courses"]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "username": "jordan_reads",
+      "email": "jordan.reads@example.com",
+      "password": "test-password-3",
+      "bookmarks": [
+        {
+          "id": 5,
+          "url": "https://www.nngroup.com/articles/ten-usability-heuristics/",
+          "title": "10 Usability Heuristics for User Interface Design",
+          "description": "Ten established principles for evaluating the usability of user interfaces.",
+          "read": true,
+          "created_at": "2025-04-14T10:55:00+00:00",
+          "tags": ["design", "reference"]
+        },
+        {
+          "id": 6,
+          "url": "https://www.python.org/about/",
+          "title": "About Python",
+          "description": "An introduction to Python, its community, and its design philosophy.",
+          "read": false,
+          "created_at": "2025-06-02T13:12:00+00:00",
+          "tags": ["programming", "python"]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "username": "casey_cooks",
+      "email": "casey.cooks@example.com",
+      "password": "test-password-4",
+      "bookmarks": [
+        {
+          "id": 7,
+          "url": "https://www.seriouseats.com/",
+          "title": "Serious Eats",
+          "description": "Recipes, cooking techniques, and food journalism for curious home cooks.",
+          "read": false,
+          "created_at": "2024-12-21T17:40:00+00:00",
+          "tags": ["cooking", "food", "recipes"]
+        },
+        {
+          "id": 8,
+          "url": "https://www.kingarthurbaking.com/learn",
+          "title": "Baking Resources",
+          "description": "Baking guides, tutorials, and advice from King Arthur Baking.",
+          "read": true,
+          "created_at": "2025-08-09T07:25:00+00:00",
+          "tags": ["baking", "cooking", "learning"]
+        },
+        {
+          "id": 15,
+          "url": "https://www.bbcgoodfood.com/recipes",
+          "title": "BBC Good Food Recipes",
+          "description": "A collection of recipes and cooking ideas for everyday meals and special occasions.",
+          "read": false,
+          "created_at": "2026-01-15T12:00:00+00:00",
+          "tags": ["cooking", "food", "recipes"]
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "username": "taylor_travels",
+      "email": "taylor.travels@example.com",
+      "password": "test-password-5",
+      "bookmarks": [
+        {
+          "id": 9,
+          "url": "https://www.nationalgeographic.com/travel",
+          "title": "National Geographic Travel",
+          "description": "Travel stories, destination features, and photography from around the world.",
+          "read": true,
+          "created_at": "2025-05-30T09:10:00+00:00",
+          "tags": ["travel", "photography"]
+        },
+        {
+          "id": 10,
+          "url": "https://www.lonelyplanet.com/",
+          "title": "Lonely Planet",
+          "description": "Destination guides and practical advice for planning trips around the world.",
+          "read": false,
+          "created_at": "2025-09-17T15:35:00+00:00",
+          "tags": ["travel", "guides", "planning"]
+        },
+        {
+          "id": 16,
+          "url": "https://www.wikivoyage.org/",
+          "title": "Wikivoyage",
+          "description": "A collaborative travel guide with practical information about destinations worldwide.",
+          "read": true,
+          "created_at": "2026-02-04T18:45:00+00:00",
+          "tags": ["travel", "guides", "planning"]
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "username": "morgan_builds",
+      "email": "morgan.builds@example.com",
+      "password": "test-password-6",
+      "bookmarks": [
+        {
+          "id": 11,
+          "url": "https://www.freecodecamp.org/news/",
+          "title": "freeCodeCamp News",
+          "description": "Tutorials and articles about programming, web development, and technology.",
+          "read": false,
+          "created_at": "2025-07-11T06:50:00+00:00",
+          "tags": ["programming", "web-development", "learning"]
+        },
+        {
+          "id": 12,
+          "url": "https://css-tricks.com/",
+          "title": "CSS-Tricks",
+          "description": "Articles, guides, and resources for front-end development and CSS.",
+          "read": true,
+          "created_at": "2026-03-19T20:18:00+00:00",
+          "tags": ["web-development", "design", "reference"]
+        }
+      ]
+    }
+  ]
+}

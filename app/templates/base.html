@@ -123,22 +123,63 @@
         const badge = card.querySelector('.status-badge');
         const isCurrentlyUnread = card.dataset.status === 'unread';
 
-        if (isCurrentlyUnread) {
-            card.dataset.status = 'read';
-            badge.className = 'status-badge inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/80';
-            badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Read';
-            buttonEl.className = 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 transition cursor-pointer whitespace-nowrap';
-            buttonEl.textContent = 'Mark Unread';
-        } else {
-            card.dataset.status = 'unread';
-            badge.className = 'status-badge inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-semibold bg-amber-50 text-amber-700 border border-amber-200/80';
-            badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>Unread';
-            buttonEl.className = 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200/80 transition cursor-pointer whitespace-nowrap';
-            buttonEl.textContent = 'Mark as Read';
-        }
+        fetch('/toggle_read_state', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({bookmark_id: card.dataset.bookmarkId}),
+        }).then(response => response.json()).then(data => {
+            if (data.success) {
+                if (isCurrentlyUnread) {
+                    card.dataset.status = 'read';
+                    badge.className = 'status-badge inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/80';
+                    badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Read';
+                    buttonEl.className = 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 transition cursor-pointer whitespace-nowrap';
+                    buttonEl.textContent = 'Mark Unread';
+                } else {
+                    card.dataset.status = 'unread';
+                    badge.className = 'status-badge inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-semibold bg-amber-50 text-amber-700 border border-amber-200/80';
+                    badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>Unread';
+                    buttonEl.className = 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200/80 transition cursor-pointer whitespace-nowrap';
+                    buttonEl.textContent = 'Mark as Read';
+                }
+                filterBookmarks();
+            } else {
+                alert('Failed to toggle read state: ' + data.error);
+            }
+        }).catch(error => {
+            console.error('Error toggling read state:', error);
+            alert('An error occurred while toggling the read state.');
+        });
 
-        filterBookmarks();
+        {##}
+        {# --- IGNORE --- #}
+        {##}
+        {#const card = buttonEl.closest('.bookmark-card');#}
+        {#const badge = card.querySelector('.status-badge');#}
+        {#const isCurrentlyUnread = card.dataset.status === 'unread';#}
+
+        {##}
+        {#if (isCurrentlyUnread) {#}
+        {##}
+        {#    card.dataset.status = 'read';#}
+        {#    badge.className = 'status-badge inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/80';#}
+        {#    badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Read';#}
+        {#    buttonEl.className = 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 transition cursor-pointer whitespace-nowrap';#}
+        {#    buttonEl.textContent = 'Mark Unread';#}
+        {##}
+        {#} else {#}
+        {#    card.dataset.status = 'unread';#}
+        {#    badge.className = 'status-badge inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-semibold bg-amber-50 text-amber-700 border border-amber-200/80';#}
+        {#    badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>Unread';#}
+        {#    buttonEl.className = 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200/80 transition cursor-pointer whitespace-nowrap';#}
+        {#    buttonEl.textContent = 'Mark as Read';#}
+        {#}#}
+        {##}
+        {#filterBookmarks();#}
     }
 </script>
+<script src="static/js/script.js"></script>
 </body>
 </html>
