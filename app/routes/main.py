@@ -61,6 +61,12 @@ def add_bookmark():
 @main.route('/toggle_read/<int:bookmark_id>', methods=['POST'])
 @login_required
 def toggle_read(bookmark_id):
+    session['messages'] = []
+    bookmark = repo.get_bookmark_by_id(bookmark_id)
+    if not bookmark or bookmark.user_id != current_user.id:
+        session['messages'].append({'type': 'error', 'text': 'Bookmark not found or unauthorized.'})
+        return redirect('/bookmarks')
+      # Initialize messages list
     success = repo.toggle_read_bookmark(bookmark_id)
     if not success:
         session['messages'].append({'type': 'error', 'text': 'Bookmark not found.'})
@@ -70,7 +76,12 @@ def toggle_read(bookmark_id):
 @main.route('/delete_bookmark/<int:bookmark_id>', methods=['POST'])
 @login_required
 def delete_bookmark(bookmark_id):
-    session['messages'] = []  # Initialize messages list
+    session['messages'] = []
+    bookmark = repo.get_bookmark_by_id(bookmark_id)
+    if not bookmark or bookmark.user_id != current_user.id:
+        session['messages'].append({'type': 'error', 'text': 'Bookmark not found or unauthorized.'})
+        return redirect('/bookmarks')
+     # Initialize messages list
     success = repo.delete_bookmark(bookmark_id)
     if not success:
         session['messages'].append({'type': 'error', 'text': 'Bookmark not found.'})

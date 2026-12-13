@@ -39,7 +39,7 @@
 
         <div class="bg-white rounded-2xl border border-slate-200/90 shadow-lg shadow-slate-200/50 p-6 sm:p-8 space-y-5">
           <!-- Flash Error Alert Banner Example -->
-          {% for error in errors %}}
+          {% for error in errors %}
             <div
                 role="alert"
                 class="flex items-start gap-3 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700"
@@ -97,13 +97,14 @@
 
           <p class="text-center text-xs text-slate-500 pt-1">
             Don&rsquo;t have an account yet?
-            <button
+            <a
                 type="button"
-                onclick="switchView('register')"
+                href="{{ url_for('auth.register') }}"
+{#                onclick="switchView('register')"#}
                 class="font-semibold text-indigo-600 hover:text-indigo-700 hover:underline cursor-pointer"
             >
               Create one here
-            </button>
+            </a>
           </p>
         </div>
       </div>

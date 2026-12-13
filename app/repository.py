@@ -25,7 +25,7 @@ def add_tag(tag_name, bookmark):
     tag = db.session.scalar(select(models.Tag).filter_by(name=tag_name))
     if not tag:
         tag = models.Tag(name=tag_name)
-        db.session.add(tag)
+        # db.session.add(tag)
     bookmark.tags.append(tag)
     db.session.commit()
 
@@ -45,3 +45,11 @@ def delete_bookmark(bookmark_id):
         db.session.commit()
         return True
     return False
+
+def get_bookmark_by_id(bookmark_id):
+    return db.session.get(models.Bookmark, bookmark_id)
+
+def get_user_by_username_or_email(username, email):
+    return db.session.scalar(
+        select(models.User).where((models.User.username == username) | (models.User.email == email))
+    )

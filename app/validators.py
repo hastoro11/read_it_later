@@ -21,10 +21,11 @@ def email_validator(email):
 
 
 def password_validator(password):
-    allowed_chars = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.-_?:'
+    allowed_chars = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.-_?: @!#$%*'
     for char in password:
         if char not in allowed_chars:
-            raise ValueError("Password contains invalid characters, only letters, numbers, and .-_?: are allowed")
+            raise ValueError("Password contains invalid characters, only letters, numbers, "
+                             "and .-_?:@!#$%* are allowed")
     if not password:
         raise ValueError("Password cannot be empty")
     if len(password) < 6:

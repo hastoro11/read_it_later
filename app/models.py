@@ -22,8 +22,8 @@ class User(db.Model, UserMixin):
     def password(self, value):
         self._password = generate_password_hash(value)
 
-        def __repr__(self) -> str:
-            return f"<User(id={self.id}, username={self.username}, email={self.email}, bookmarks={self.bookmarks})>"
+    def __repr__(self) -> str:
+        return f"<User(id={self.id}, username={self.username}, email={self.email}, bookmarks={self.bookmarks})>"
 
 class Bookmark(db.Model):
     id: Mapped[int] = mapped_column(primary_key=True)

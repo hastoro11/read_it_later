@@ -1,4 +1,5 @@
 from flask import Flask, render_template
+from dotenv import load_dotenv
 
 from app.settings import DevConfig
 from app.routes import main, auth
@@ -6,6 +7,7 @@ from app.extensions import db, login_manager, migrate
 from app import models
 from app.manage import register_commands
 
+load_dotenv()
 
 def create_app():
     app = Flask(__name__, template_folder='templates', static_folder='static')

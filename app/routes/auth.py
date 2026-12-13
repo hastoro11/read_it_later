@@ -6,6 +6,7 @@ from flask_login import login_user, logout_user
 from app import validators
 from app.models import User
 from app.extensions import db
+import app.repository as repo
 
 auth = Blueprint('auth', __name__)
 
@@ -30,10 +31,12 @@ def login():
 
     return render_template('login.html', errors=errors)
 
+
 @auth.route('/logout')
 def logout():
     logout_user()
     return redirect(url_for('main.index'))
+
 
 @auth.route('/register', methods=['GET', 'POST'])
 def register():
@@ -41,6 +44,8 @@ def register():
     if request.method == 'POST':
         username = request.form.get('username')
         email = request.form.get('email')
+        if repo.get_user_by_username_or_email(username, email):
+            errors.append("Username or email already exists")
         password = request.form.get('password')
         confirm_password = request.form.get('confirm_password')
         try:
@@ -51,7 +56,7 @@ def register():
         except ValueError as e:
             errors.append(str(e))
 
-        print(username, email, password, confirm_password)
+        # print(username, email, password, confirm_password)
 
         if not errors:
             user = User(username=username, email=email, password=password)
